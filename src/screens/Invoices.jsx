@@ -81,7 +81,7 @@ export function Invoices() {
         </div>
         <SearchInput value={search} onChange={setSearch} placeholder={t('invoices.search_placeholder')} />
         <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-          <DialogTrigger asChild><Button size="sm" className="ml-auto">{t('invoices.new_invoice')}</Button></DialogTrigger>
+          <DialogTrigger render={<Button size="sm" className="ml-auto" />}>{t('invoices.new_invoice')}</DialogTrigger>
           <DialogContent className="max-w-lg">
             <DialogHeader><DialogTitle>{t('invoices.create')}</DialogTitle></DialogHeader>
             <div className="space-y-4 py-2">

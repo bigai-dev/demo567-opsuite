@@ -39,3 +39,8 @@ test-results/
 /*.png
 /*.jpg
 /*.jpeg
+
+# Next.js
+.next/
+out/
+next-env.d.ts

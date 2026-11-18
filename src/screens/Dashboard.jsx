@@ -100,10 +100,10 @@ export function Dashboard() {
           <ChartCard title={t('dashboard.leave_status')} className="stagger-item">
             <ResponsiveContainer width="100%" height={200}>
               <PieChart>
-                <Pie data={leaveData} cx="50%" cy="50%" innerRadius={50} outerRadius={75} paddingAngle={4} dataKey="value" animationDuration={800}>
+                <Pie data={leaveData} stroke={theme.surface} cx="50%" cy="50%" innerRadius={50} outerRadius={75} paddingAngle={4} dataKey="value" animationDuration={800}>
                   {leaveData.map((entry, i) => <Cell key={i} fill={entry.color} />)}
                 </Pie>
-                <Tooltip contentStyle={{ background: theme.bg, border: `1px solid ${theme.grid}`, borderRadius: 10, fontSize: 13 }} />
+                <Tooltip {...theme.tooltip} />
               </PieChart>
             </ResponsiveContainer>
             <div className="flex justify-center gap-4 -mt-1">
@@ -122,7 +122,7 @@ export function Dashboard() {
                 <CartesianGrid strokeDasharray="3 3" stroke={theme.grid} horizontal={false} />
                 <XAxis type="number" tick={{ fill: theme.muted, fontSize: 11 }} tickFormatter={v => `${(v/1000).toFixed(0)}k`} />
                 <YAxis type="category" dataKey="name" width={80} tick={{ fill: theme.text, fontSize: 12 }} />
-                <Tooltip contentStyle={{ background: theme.bg, border: `1px solid ${theme.grid}`, borderRadius: 10, fontSize: 13 }} formatter={v => `RM ${v.toLocaleString()}`} />
+                <Tooltip {...theme.tooltip} formatter={v => `RM ${v.toLocaleString()}`} />
                 <Bar dataKey="value" name="Amount" radius={[0, 5, 5, 0]} fill={theme.primary} animationDuration={800} />
               </BarChart>
             </ResponsiveContainer>

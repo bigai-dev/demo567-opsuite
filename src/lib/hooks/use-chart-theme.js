@@ -12,6 +12,7 @@ const THEMES = {
       text: '#0F172A',
       muted: '#64748B',
       grid: '#E2E8F0',
+      cursor: 'rgba(15, 23, 42, 0.05)',
     },
     dark: {
       primary: '#A78BFA',
@@ -23,6 +24,7 @@ const THEMES = {
       text: '#F1F5F9',
       muted: '#94A3B8',
       grid: '#334155',
+      cursor: 'rgba(255, 255, 255, 0.06)',
     },
   },
 }
@@ -30,6 +32,18 @@ const THEMES = {
 export function useChartTheme(demo, isDark) {
   return useMemo(() => {
     const theme = THEMES[demo] || THEMES.opsuite
-    return isDark ? theme.dark : theme.light
+    const p = isDark ? theme.dark : theme.light
+    return {
+      ...p,
+      // Gap colour between pie slices (matches the chart's background)
+      surface: p.bg,
+      // Spread onto every <Tooltip>: readable label + values in both modes, soft hover band
+      tooltip: {
+        contentStyle: { background: p.bg, border: `1px solid ${p.grid}`, borderRadius: 10, fontSize: 13 },
+        labelStyle: { color: p.text, fontWeight: 600 },
+        itemStyle: { color: p.text },
+        cursor: { fill: p.cursor },
+      },
+    }
   }, [demo, isDark])
 }

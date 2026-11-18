@@ -49,7 +49,7 @@ export function Customers() {
       <div className="flex items-center gap-3 flex-wrap">
         <SearchInput value={search} onChange={setSearch} placeholder={t('customers.search_placeholder')} />
         <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-          <DialogTrigger asChild><Button size="sm" className="ml-auto">{t('customers.new_customer')}</Button></DialogTrigger>
+          <DialogTrigger render={<Button size="sm" className="ml-auto" />}>{t('customers.new_customer')}</DialogTrigger>
           <DialogContent>
             <DialogHeader><DialogTitle>{t('customers.add_customer')}</DialogTitle></DialogHeader>
             <div className="space-y-4 py-2">

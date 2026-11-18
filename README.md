@@ -22,12 +22,12 @@ OpSuite is an all-in-one operations management app built for small and medium bu
 
 ## Tech Stack
 
-- **Framework:** React 19 with React Router 7
-- **Build tool:** Vite 8
+- **Framework:** Next.js 16 (App Router) with React 19
+- **Build tool:** Next.js (Turbopack)
 - **Language:** JavaScript (JSX, ES modules)
 - **State management:** Zustand (with `persist` middleware to `localStorage`)
 - **UI components:** shadcn/ui on Base UI primitives
-- **Styling:** Tailwind CSS 4 (via `@tailwindcss/vite`), `tw-animate-css`, DM Sans and Plus Jakarta Sans fonts (loaded from Google Fonts)
+- **Styling:** Tailwind CSS 4 (via `@tailwindcss/postcss`), `tw-animate-css`, DM Sans and Plus Jakarta Sans fonts (loaded from Google Fonts)
 - **Icons:** Lucide React
 - **Charts:** Recharts
 - **PDF export:** html2pdf.js
@@ -52,23 +52,24 @@ npm install
 npm run dev
 ```
 
-Then open http://localhost:5173 in your browser. On first load, an onboarding wizard walks you through setup.
+Then open http://localhost:3000 in your browser. On first load, an onboarding wizard walks you through setup.
 
 Other available commands:
 
 ```bash
-npm run build     # Build for production (output in dist/)
-npm run preview   # Preview the production build locally
+npm run build     # Build for production (output in .next/)
+npm start         # Serve the production build locally
 npm run lint      # Run ESLint
 ```
 
 ## Project Structure
 
-- `src/App.jsx` — Top-level routes and onboarding trigger
-- `src/main.jsx` — React entry point and providers (i18n, toasts, tooltips)
+- `app/` — Next.js routes: `layout.jsx` (page shell + metadata) and one `page.jsx` per screen (`/`, `/attendance`, `/leave`, `/payroll`, `/finance`, `/invoices`, `/customers`, `/reports`, `/company`, `/settings`); unknown addresses go back to `/`
+- `next.config.mjs` / `postcss.config.mjs` — Next.js config and Tailwind CSS v4 via PostCSS
+- `src/components/AppShell.jsx` — providers (i18n, toasts, tooltips), onboarding trigger and the sidebar layout; renders in the browser only, since all data lives in `localStorage`
 - `src/store.js` — Zustand store holding all app state, persisted to `localStorage`
 - `src/data.js` — Seed/demo data (employees, customers, invoices, finance, etc.)
-- `src/pages/` — One file per page (Dashboard, Attendance, Leave, Payroll, Finance, Invoices, Customers, Reports, Company Profile, Settings)
+- `src/screens/` — The screen components (Dashboard, Attendance, Leave, Payroll, Finance, Invoices, Customers, Reports, Company Profile, Settings) and `index.jsx` with the sidebar menu
 - `src/components/` — Shared UI (KpiCard, ChartCard, SidebarLayout, TopBar, OnboardingWizard) plus `ui/` shadcn primitives
 - `src/i18n/` — Translations: `en.js`, `ms.js`, `zh.js` and the i18n provider
 - `src/lib/` — Utilities for AI insights, leave logic, and PDF export

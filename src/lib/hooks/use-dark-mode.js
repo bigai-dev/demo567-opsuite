@@ -22,12 +22,14 @@ function setDark(dark) {
   listeners.forEach(cb => cb())
 }
 
-// Initialize on load — default to light mode
-const saved = localStorage.getItem('darkMode')
-if (saved === '1') {
-  document.documentElement.classList.add('dark')
-} else {
-  document.documentElement.classList.remove('dark')
+// Initialize on load — default to light mode (browser only; Next.js also loads this file on the server)
+if (typeof window !== 'undefined') {
+  const saved = localStorage.getItem('darkMode')
+  if (saved === '1') {
+    document.documentElement.classList.add('dark')
+  } else {
+    document.documentElement.classList.remove('dark')
+  }
 }
 
 export function useDarkMode() {

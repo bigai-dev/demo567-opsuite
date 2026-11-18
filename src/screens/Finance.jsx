@@ -57,7 +57,7 @@ export function Finance() {
         </div>
         <SearchInput value={search} onChange={setSearch} placeholder={t('finance.search_placeholder')} />
         <Dialog open={dialogOpen} onOpenChange={setDialogOpen}>
-          <DialogTrigger asChild><Button size="sm" className="ml-auto">{t('finance.new_record')}</Button></DialogTrigger>
+          <DialogTrigger render={<Button size="sm" className="ml-auto" />}>{t('finance.new_record')}</DialogTrigger>
           <DialogContent>
             <DialogHeader><DialogTitle>{t('finance.add_record')}</DialogTitle></DialogHeader>
             <div className="space-y-4 py-2">
